@@ -37,6 +37,7 @@ config("crypto_config") {
     "-Wno-implicit-fallthrough",
     "-Wno-unreachable-code",
     "-Wno-unused-but-set-variable",
+    "-Wno-shadow",
     "-pthread",
     "-fPIC",
     "-Wa,--noexecstack",
@@ -57,6 +58,7 @@ config("crypto_config") {
     "-DOPENSSL_NO_RIPEMD",
     "-DOPENSSL_NO_RMD160",
   ]
+  cflags_c = [ "-std=gnu11" ]
   if (current_cpu == "arm" && !(current_os == "linux" || host_os == "mac")) {
     cflags += [
       "-DOPENSSL_CPUID_OBJ",
